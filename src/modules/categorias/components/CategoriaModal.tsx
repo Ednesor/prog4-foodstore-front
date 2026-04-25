@@ -1,33 +1,40 @@
-import React, { useState } from 'react';
-import { type CategoriaResponse, type CategoriaCreate } from '../../types/categoria';
+import { useState } from 'react';
+import {
+  type CategoriaCreate,
+  type CategoriaPublic,
+} from '../types/categoria.types';
 
-interface Props {
+interface CategoriaModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSave: (data: CategoriaCreate) => void;
-  categoriaData?: CategoriaResponse | null; // Si viene, es modo Edición
+  categoriaData?: CategoriaPublic | null;
 }
 
-interface Props {
-  isOpen: boolean;
-  onClose: () => void;
-  onSave: (data: CategoriaCreate) => void;
-  categoriaData?: CategoriaResponse | null;
-}
-
-const CategoriaModal: React.FC<Props> = ({ isOpen, onClose, onSave, categoriaData }) => {
-  // Inicializamos el estado directamente con los datos de la prop.
-  // Al usar una 'key' externa (ver paso 2), React reiniciará este estado automáticamente.
+export const CategoriaModal = ({
+  isOpen,
+  onClose,
+  onSave,
+  categoriaData,
+}: CategoriaModalProps) => {
   const [formData, setFormData] = useState<CategoriaCreate>({
-    name: categoriaData?.name ?? '',
-    description: categoriaData?.description ?? ''
+    nombre: categoriaData?.nombre ?? '',
+    descripcion: categoriaData?.descripcion ?? '',
+    imagen_url: categoriaData?.imagen_url ?? '',
+    parent_id: categoriaData?.parent_id,
   });
+  const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     onSave(formData);
+  };
+
+  const handleClose = () => {
+    setError(null);
     onClose();
   };
 
@@ -39,6 +46,12 @@ const CategoriaModal: React.FC<Props> = ({ isOpen, onClose, onSave, categoriaDat
             {categoriaData ? 'Editar Categoría' : 'Nueva Categoría'}
           </h2>
 
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl">
+              <p className="text-sm text-red-600">{error}</p>
+            </div>
+          )}
+
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -48,8 +61,10 @@ const CategoriaModal: React.FC<Props> = ({ isOpen, onClose, onSave, categoriaDat
                 type="text"
                 required
                 className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                value={formData.nombre}
+                onChange={(e) =>
+                  setFormData({ ...formData, nombre: e.target.value })
+                }
                 placeholder="Ej. Pizzas"
               />
             </div>
@@ -61,10 +76,27 @@ const CategoriaModal: React.FC<Props> = ({ isOpen, onClose, onSave, categoriaDat
               <textarea
                 required
                 className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all"
-                value={formData.description}
-                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                value={formData.descripcion}
+                onChange={(e) =>
+                  setFormData({ ...formData, descripcion: e.target.value })
+                }
                 placeholder="Breve descripción..."
                 rows={3}
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                URL de imagen
+              </label>
+              <input
+                type="text"
+                className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                value={formData.imagen_url || ''}
+                onChange={(e) =>
+                  setFormData({ ...formData, imagen_url: e.target.value })
+                }
+                placeholder="https://..."
               />
             </div>
           </div>
@@ -72,7 +104,7 @@ const CategoriaModal: React.FC<Props> = ({ isOpen, onClose, onSave, categoriaDat
           <div className="flex justify-end space-x-3 mt-8">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="px-6 py-2 text-sm font-semibold text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200"
             >
               Cancelar
@@ -89,5 +121,3 @@ const CategoriaModal: React.FC<Props> = ({ isOpen, onClose, onSave, categoriaDat
     </div>
   );
 };
-
-export default CategoriaModal;
