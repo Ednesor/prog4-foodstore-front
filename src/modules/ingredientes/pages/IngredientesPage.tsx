@@ -20,7 +20,6 @@ export const IngredientesPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedIngrediente, setSelectedIngrediente] =
     useState<IngredientePublic | null>(null);
-  const [resetKey, setResetKey] = useState(0);
   const { ConfirmDialogComponent, showConfirm } = useConfirmDialog();
   const { showToast } = useToast();
 
@@ -75,7 +74,6 @@ export const IngredientesPage = () => {
   const handleOpenCreate = () => {
     setSelectedIngrediente(null);
     setIsModalOpen(true);
-    setResetKey((k) => k + 1);
   };
 
   const handleOpenEdit = (ingrediente: IngredientePublic) => {
@@ -106,24 +104,29 @@ export const IngredientesPage = () => {
   };
 
   return (
-    <div className="bg-blue-50 min-h-screen">
-      <header className="px-4 py-3 bg-white shadow-sm">
-        <div className="flex flex-wrap justify-between items-center mx-auto max-w-7xl">
-          <h1 className="text-2xl font-bold text-gray-800">Ingredientes</h1>
-          <button
-            onClick={handleOpenCreate}
-            className="px-5 py-2 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 shadow-md transition-colors"
-          >
-            Nuevo Ingrediente
-          </button>
+    <div className="min-h-screen bg-[#FDF6EC]">
+      <header className="bg-white border-b border-[#F5EBDA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-display text-[#2D2A26]">Ingredientes</h1>
+              <p className="text-sm text-[#6B7B4F] mt-1">Gestiona tus ingredientes y alérgenos</p>
+            </div>
+            <button
+              onClick={handleOpenCreate}
+              className="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md"
+            >
+              + Nuevo Ingrediente
+            </button>
+          </div>
         </div>
       </header>
 
-      <main className="container mx-auto p-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {isLoading ? (
-          <p className="text-center text-gray-500">
-            Cargando ingredientes...
-          </p>
+          <div className="flex justify-center items-center py-20">
+            <div className="w-10 h-10 border-3 border-[#6B7B4F] border-t-transparent rounded-full animate-spin" />
+          </div>
         ) : (
           <IngredienteTable
             data={data?.data || []}
@@ -134,7 +137,6 @@ export const IngredientesPage = () => {
       </main>
 
       <IngredienteModal
-        key={resetKey}
         isOpen={isModalOpen}
         onClose={() => {
           setIsModalOpen(false);

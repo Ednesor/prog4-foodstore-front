@@ -1,1 +1,150 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cream: #FDF6EC;
+  --color-cream-dark: #F5EBDA;
+  --color-terracotta: #C4785A;
+  --color-terracotta-dark: #A65D42;
+  --color-terracotta-light: #E8B4A0;
+  --color-olive: #6B7B4F;
+  --color-olive-light: #8A9B6F;
+  --color-olive-dark: #4A5535;
+  --color-wine: #722F37;
+  --color-wine-light: #9B4F58;
+  --color-warm-gray: #4A4543;
+  --color-light-gray: #F8F5F2;
+  --color-gold: #D4A853;
+  --color-gold-light: #E8C97A;
+  --color-spice: #B85C38;
+  --color-wood: #8B6F4E;
+  --color-charcoal: #2D2A26;
+  --font-family-display: 'Playfair Display', Georgia, serif;
+  --font-family-body: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-family-body);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-family-display);
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: var(--font-family-display);
+  }
+
+  .bg-gourmet {
+    background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-cream-dark) 100%);
+  }
+
+  .card-gourmet {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(139, 111, 78, 0.08);
+    border: 1px solid rgba(196, 120, 90, 0.1);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-terracotta) 0%, var(--color-spice) 100%);
+    color: white;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-terracotta-dark) 0%, var(--color-terracotta) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(196, 120, 90, 0.3);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--color-warm-gray);
+    border: 1px solid var(--color-terracotta-light);
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-cream);
+    border-color: var(--color-terracotta);
+  }
+
+  .input-gourmet {
+    background: white;
+    border: 1px solid var(--color-cream-dark);
+    transition: all 0.3s ease;
+  }
+
+  .input-gourmet:focus {
+    border-color: var(--color-terracotta);
+    box-shadow: 0 0 0 3px rgba(196, 120, 90, 0.15);
+    outline: none;
+  }
+
+  .badge-olive {
+    background: var(--color-olive-light);
+    color: white;
+  }
+
+  .badge-wine {
+    background: var(--color-wine);
+    color: white;
+  }
+
+  .badge-terracotta {
+    background: var(--color-terracotta-light);
+    color: var(--color-terracotta-dark);
+  }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(139, 111, 78, 0.15);
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s ease-out;
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out;
+  }
+}
